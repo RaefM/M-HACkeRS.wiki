@@ -5,3 +5,4 @@ Table of Contents:
 * [Model and Engine](https://github.com/RaefM/M-HACkeRS/wiki/Model-and-Engine)
 * [APIs and Controller](https://github.com/RaefM/M-HACkeRS/wiki/APIs-and-Controller)
 * [View UI/UX](https://github.com/RaefM/M-HACkeRS/wiki/View-UI-UX)
+* [Team Roster](https://github.com/RaefM/M-HACkeRS/wiki/Team-Roster)
