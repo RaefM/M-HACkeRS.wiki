@@ -1,8 +1,8 @@
 describe how your front-end would communicate with your engine: list and describe your APIs. This is only your initial design, you can change them again later, but you should start thinking about and designing how your front end will communicate with your engine. If you're using existing OS subsystem(s) or 3rd-party SDK(s) to implement your engine, describe how you will interact with these.
 
-* App recorded audio =>   
+## API:
 
-# Identify Song Clip
+### Identify Song Clip
 Endpoint: GET /identifysong/
 Input audio clip to ML model 
 
@@ -10,7 +10,7 @@ Flask API endpoint to call our machine learning model
 
 Returns: Artists and Title of input audio clip
 
-# Identify Song Clip - Shazamkit
+### Identify Song Clip - Shazamkit
 Endpoint: GET /identifysongShazam/
 Input audio clip to Shazamkit API
 
@@ -18,7 +18,7 @@ Flask API endpoint to call Shazamkit API machine learning model
 
 Returns: Artists and Title of input audio clip
 
-# Get Song Information
+### Get Song Information
 
 Endpoint: GET /songinfo/
 
