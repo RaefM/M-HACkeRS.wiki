@@ -8,3 +8,5 @@ documentation on how to build and run your project. For now, simply list and pro
 
 ## Third-Party Dependencies
 * [ShazamKit](https://www.shazam.com/shazamkit)
+* Pytorch
+* Numpy
