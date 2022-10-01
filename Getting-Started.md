@@ -7,4 +7,4 @@ documentation on how to build and run your project. For now, simply list and pro
 ## Server Deployment
 
 ## Third-Party Dependencies
-
+* [ShazamKit](https://www.shazam.com/shazamkit)
