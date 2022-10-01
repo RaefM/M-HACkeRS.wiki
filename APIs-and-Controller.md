@@ -2,7 +2,7 @@ describe how your front-end would communicate with your engine: list and describ
 
 ## API:
 
-### Identify Song Clip
+### Identify Song Clip - Custom ML Model
 Endpoint: GET /identifysong/
 Input audio clip to ML model 
 
