@@ -3,11 +3,28 @@ describe how your front-end would communicate with your engine: list and describ
 * App recorded audio =>   
 
 # Identify Song Clip
+Endpoint: GET /identifysong/
 Input audio clip to ML model 
 
+Flask API endpoint to call our machine learning model
+
+Returns: Artists and Title of input audio clip
+
+# Identify Song Clip - Shazamkit
+Endpoint: GET /identifysongShazam/
+Input audio clip to Shazamkit API
+
+Flask API endpoint to call Shazamkit API machine learning model
+
+Returns: Artists and Title of input audio clip
+
 # Get Song Information
-Returns relevant information about movies that contains a given song.
 
 Endpoint: GET /songinfo/
+
+Calls AWS backend search engine to retrieve relevant movie/song information
+
+Returns: relevant information about movies containing a given song.
+
 
 
