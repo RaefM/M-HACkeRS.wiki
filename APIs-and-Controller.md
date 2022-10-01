@@ -10,5 +10,4 @@ Returns relevant information about movies that contains a given song.
 
 Endpoint: GET /songinfo/
 
-### Request Parameters
 
