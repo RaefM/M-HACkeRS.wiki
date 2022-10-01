@@ -26,5 +26,10 @@ Calls AWS backend search engine to retrieve relevant movie/song information
 
 Returns: relevant information about movies containing a given song.
 
+### Open Song in 3rd Party Apps
+Ability to open up song/movie [info] in other applications (e.g. spotify, youtube, google)
+
+Returns: relevant information about movies containing a given song.
+
 
 
