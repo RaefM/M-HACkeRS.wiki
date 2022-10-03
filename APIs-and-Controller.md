@@ -1,5 +1,3 @@
-describe how your front-end would communicate with your engine: list and describe your APIs. This is only your initial design, you can change them again later, but you should start thinking about and designing how your front end will communicate with your engine. If you're using existing OS subsystem(s) or 3rd-party SDK(s) to implement your engine, describe how you will interact with these.
-
 ## Identify Song Clip - Query Custom ML Model
 Flask API endpoint to call our machine learning model. Requires the URI of a sound clip posted to a databse. Returns the song label.
 
@@ -46,12 +44,21 @@ Here's a breakdown of the movieData
 | Year | Integer | The year the movie was released |
 | Timestamp | String | The time the song is played in the movie (HH:MM) |
 
-## 
+## Interactions with 3rd party SDKs, APIs, and Apps
+
+### POST song clip to AWS for ML model consumption
+The frontend will, after recording of the song clip, POST the song to an AWS S3 bucket which the ML model can query.
+On completion, identify URI by which the ML model can access the resource on S3
+POST with relatively short TTL (~5 minutes)
+Include AWS access key, file, and key (which AWS uses to name the resource) in POST parameters.
+
+### Query ShazamKit SDK to identify songs
+The frontend will, after recording of the song clip, access the ShazamKit SDK using a Matcher class
+to identify the song clip.
 
 ### Open Song in 3rd Party Apps
-Ability to open up song/movie [info] in other applications (e.g. spotify, youtube, google)
-
-Returns: relevant information about a given song.
+Ability to open up song/movie [info] in other applications (e.g. spotify, youtube, google). Query apps with the ability to play songs via Intents.
+Allow user to select one of the resulting apps on the current phone.
 
 
 
