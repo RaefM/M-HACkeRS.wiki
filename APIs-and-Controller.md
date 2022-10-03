@@ -17,9 +17,12 @@ Returns (JSON): Artists and Title of input audio clip
 | Song_Name | String | The name of the song sent to the ML model. |
 
 Response Codes:
-200 OK: Successfully identified the song; name and requested uri supplied in return JSON.
-400 Bad Request: Invalid request format.
-404 Not Found: Could not identify the song or locate the URI in AWS.
+
+| Response Code | Interpretation |
+| ------------- | -------------- |
+| `200 OK` | Successfully identified the song; name and requested uri supplied in return JSON. |
+| `400 Bad Request` | Invalid request format. |
+| `404 Not Found` | Could not identify the song or locate the URI in AWS. |
 
 ## Get Song Information
 Calls AWS backend search engine to retrieve relevant movie/song information
@@ -50,9 +53,12 @@ Here's a breakdown of the objects contained in MovieData:
 | Timestamp | String | The time the song is played in the movie (HH:MM) |
 
 Response Codes:
-200 OK: Successfully located related movies and associated data. Returns json results as above.
-400 Bad Request: Invalid request format.
-404 Not Found: Unrecognized song.
+
+| Response Code | Interpretation |
+| ------------- | -------------- |
+| `200 OK` | Successfully located related movies and associated data. Returns json results as above. |
+| `400 Bad Request` | Invalid request format. |
+| `404 Not Found` | Unrecognized song. |
 
 ## Interactions with 3rd party SDKs, APIs, and Apps
 
