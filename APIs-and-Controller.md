@@ -2,13 +2,22 @@ describe how your front-end would communicate with your engine: list and describ
 
 ## API:
 
-### Identify Song Clip - Custom ML Model
+### Identify Song Clip - Query Custom ML Model
+Flask API endpoint to call our machine learning model. Requires the URI of a sound clip posted to a databse. Returns the song label.
+
 Endpoint: GET /identifysong/
-Input audio clip to ML model 
 
-Flask API endpoint to call our machine learning model
+Request Parameters (JSON):
 
-Returns: Artists and Title of input audio clip
+| Key | Type | Value |
+| ----|------|------ |
+| URI | String | The URI of the sound byte on an external database |
+
+Returns (JSON): Artists and Title of input audio clip
+
+| Key | Type | Value |
+| ----|------|------ |
+| Song_Name | String | The name of the song sent to the ML model. |
 
 ### Identify Song Clip - Shazamkit
 Endpoint: GET /identifysongShazam/
