@@ -1,12 +1,10 @@
-# Front End
+## Python Web Framework
+* [Flask](https://flask.palletsprojects.com/en/2.2.x/)
 
-# Backend
-* Flask
-
-## Server Deployment
-* Amazon Web Services
+## Database and Media Storage
+* [Amazon Web Services S3](https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html)
 
 ## Third-Party Dependencies
 * [ShazamKit](https://www.shazam.com/shazamkit)
-* Pytorch
-* Numpy
+* [Pytorch](https://pytorch.org/tutorials/beginner/introyt/introyt1_tutorial.html#)
+* [Numpy](https://numpy.org/doc/)
