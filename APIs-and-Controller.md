@@ -35,30 +35,24 @@ Returns (JSON):
 | Song_Name | String | The name of the song on which movie data is desired. |
 | MovieData | String Objects | An array of movies in which the song has been used and each movie's data. |
 
-Here's a breakdown of the movieData
+Here's a breakdown of the objects contained in MovieData:
 
 | Key | Type | Value |
 | ----|------|------ |
-| Movie_Name | String | The name of the song on which movie data is desired. |
+| Movie_Name | String | The name of the movie. |
 | Director | String | The director of the movie |
-| Year | Integer | The year the movie was released |
+| Year | Integer | The year the movie was released. |
 | Timestamp | String | The time the song is played in the movie (HH:MM) |
 
 ## Interactions with 3rd party SDKs, APIs, and Apps
 
 ### POST song clip to AWS for ML model consumption
-The frontend will, after recording of the song clip, POST the song to an AWS S3 bucket which the ML model can query.
-On completion, identify URI by which the ML model can access the resource on S3
-POST with relatively short TTL (~5 minutes)
+After recording the song clip, the frontend will POST the song to an AWS S3 bucket which the ML model can query for the clip.
 Include AWS access key, file, and key (which AWS uses to name the resource) in POST parameters.
 
 ### Query ShazamKit SDK to identify songs
-The frontend will, after recording of the song clip, access the ShazamKit SDK using a Matcher class
-to identify the song clip.
+After recording the song clip, the frontend will access the ShazamKit SDK using a "Matcher" class to identify the song clip.
 
 ### Open Song in 3rd Party Apps
 Ability to open up song/movie [info] in other applications (e.g. spotify, youtube, google). Query apps with the ability to play songs via Intents.
-Allow user to select one of the resulting apps on the current phone.
-
-
-
+Allow user to select one of the responding apps on the current phone.
