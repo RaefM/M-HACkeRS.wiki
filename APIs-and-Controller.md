@@ -66,6 +66,24 @@ Response Codes:
 After recording the song clip, the frontend will POST the song to an AWS S3 bucket which the ML model can query for the clip.
 Include AWS access key, file, and key (which AWS uses to name the resource) in POST parameters.
 
+
+Endpoint: `POST /postaudio/`
+
+Request Parameters:
+Song (JSON): The URI of the song to be uploaded.
+
+| Key | Type | Value |
+| ----|------|------ |
+| URI | String | The URI of the sound byte on an external database |
+Response Codes:
+
+| Response Code | Interpretation |
+| ------------- | -------------- |
+| `200 OK` | Successfully uploaded the song |
+| `400 Bad Request` | Invalid request format. |
+| `503 Server Unavailable` | Server is overloaded |
+
+
 ### Query ShazamKit SDK to identify songs
 After recording the song clip, the frontend will access the ShazamKit SDK using a "Matcher" class to identify the song clip.
 
