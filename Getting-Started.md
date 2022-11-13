@@ -1,5 +1,5 @@
 ## Python Web Framework
-* [Flask](https://flask.palletsprojects.com/en/2.2.x/)
+* [Django](https://www.djangoproject.com/)
 
 ## Server Deployment
 * [Amazon Web Services EC2](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Welcome.html)
