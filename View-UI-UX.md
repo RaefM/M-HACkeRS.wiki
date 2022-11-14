@@ -27,11 +27,11 @@
 ![image](https://user-images.githubusercontent.com/71236306/201500805-0a8eb80c-b2cf-44e3-b734-abbf8c2eee5c.png)
 
 
-### Song Sharing:
+### Song Sharing and Open in Another App:
 * After the song is identified, user can share song information
 * User has ability to choose which app to share song info with
-* Users had issues finding the button when designed with the plus icon, resulting in 264% error from expected clicks to completion when conducting task “Open song in Spotify”. Thus, we changed the “open in another app” icon to a music icon. This change should be more intuitive when attempting to open the song in spotify or another music app. 
-
+* Users had issues finding the button for "open in another app" when it was designed with the plus icon, resulting in 264% error from expected clicks to completion when conducting task “Open song in Spotify”. Thus, we changed the “open in another app” icon to a music icon. This change should be more intuitive when attempting to open the song in spotify or another music app.
+* Users often shared movie information instead of song information without realizing it. As a result, the task “Share ‘Eye of the Tiger’ with a contact” only had a 14% completion rate. When clicking on the share button, instead of saying just “Share Via”, we distinguish the item being shared by saying either “Share Movie Via” or “Share Song Via”. 
 
 ![image](https://user-images.githubusercontent.com/71236306/201500832-421bef18-0cfc-4410-82d7-026bb88bddae.png)
 
@@ -48,7 +48,7 @@
 ### Movie Sharing:
 * After the movie is identified, user can share movie information
 * User has ability to choose which app to share movie info with
-* Users often shared movie information instead of song information without realizing it. As a result, the task “Share ‘Eye of the Tiger’ with a contact” only had a 14% completion rate. When clicking on the share button, instead of saying just “Share Via”, we distinguish the item being shared by saying either “Share Movie Via” or “Share Song Via”. 
+* As mentioned in "Song Sharing and Open in Another App", we distinguish between movie and song sharing through text cues due to confusion during user testing over what was being shared.
 
 ![image](https://user-images.githubusercontent.com/71236306/201500859-f74b5db1-ae66-44e8-bdf0-ecf3a6f0a74a.png)
 
