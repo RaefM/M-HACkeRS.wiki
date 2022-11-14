@@ -5,7 +5,7 @@
 * Identisound welcome page appears briefly, before auto transitioning (or user swiping) to the app’s homepage
 * On app’s homepage, user is prompted to record song
 * User can navigate to searched song history page from homepage
-* History features had 100% usability test success at meeting expected number of clicks per task, and thus remain unchanged.
+* History and recording features had 100% usability test success at meeting expected number of clicks per task.
 
 ![image](https://user-images.githubusercontent.com/71236306/201500718-2a96907c-0eed-4f4c-867c-f68706cf15c2.png)
 
