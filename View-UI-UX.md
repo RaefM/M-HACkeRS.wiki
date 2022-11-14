@@ -48,7 +48,7 @@
 ### Movie Sharing:
 * After the movie is identified, user can share movie information
 * User has ability to choose which app to share movie info with
-* As mentioned in "Song Sharing and Open in Another App", we distinguish between movie and song sharing through text cues due to confusion during user testing over what was being shared.
+* As mentioned in "Song Sharing and Open in Another App", we distinguish between movie and song sharing through text cues due to users being confused during testing over what was being shared.
 
 ![image](https://user-images.githubusercontent.com/71236306/201500859-f74b5db1-ae66-44e8-bdf0-ecf3a6f0a74a.png)
 
