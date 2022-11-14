@@ -5,6 +5,7 @@
 * Identisound welcome page appears briefly, before auto transitioning (or user swiping) to the app’s homepage
 * On app’s homepage, user is prompted to record song
 * User can navigate to searched song history page from homepage
+* History features had 100% usability test success at meeting expected number of clicks per task, and thus remain unchanged.
 
 ![image](https://user-images.githubusercontent.com/71236306/201500718-2a96907c-0eed-4f4c-867c-f68706cf15c2.png)
 
@@ -13,6 +14,7 @@
 * User is prompted to record song on app’s homepage
 * App attempts to record and identify song audio when user presses record button 
 * If audio can not be identified as a song, app displays song not found page and prompts user to “Try Again”
+* A loading bar is included to indicate progress of recording completion (we found during user tests that 2/7 users had difficulty knowing when to stop recording)
 
 ![image](https://user-images.githubusercontent.com/71236306/201500757-d9cbf50e-7d20-4391-a5e8-829415b9dff4.png)
 
@@ -28,14 +30,19 @@
 ### Song Sharing:
 * After the song is identified, user can share song information
 * User has ability to choose which app to share song info with
+* Users had issues finding the button when designed with the plus icon, resulting in 264% error from expected clicks to completion when conducting task “Open song in Spotify”. Thus, we changed the “open in another app” icon to a music icon. This change should be more intuitive when attempting to open the song in spotify or another music app. 
+
 
 ![image](https://user-images.githubusercontent.com/71236306/201500832-421bef18-0cfc-4410-82d7-026bb88bddae.png)
 
 
 ### Movie Information:
-* After identifying movies containing recorded song, user selects movie
-* Scrollable movie information page displays title, cover photo, director info, general movie info as well as soundtrack information
+* After identifying movies containing recorded song, user selects movie to view additional information
+* Scrollable movie information page displays title, cover photo, director info, general movie info as well as soundtrack information (where layout of additional movie information was easy navigate in user tests as evidenced by 100% success in meeting expected performance at related tasks).
 * Multiple icons included at the top of the page, including links to home, history, and share song/movie info pages
+* Users often shared movie information instead of song information without realizing it. As a result, the task “Share ‘Eye of the Tiger’ with a contact” only had a 14% completion rate. When clicking on the share button, instead of saying just “Share Via”, we distinguish the item being shared by saying either “Share Movie Via” or “Share Song Via”. 
+* 2/7 users had difficulty realizing you could scroll on the movie information page, causing them to attempt to complete tasks by reading the poster alone. Thus, we added an icon at the bottom of the screen that should indicate that you are able to scroll on the page.  
+
 
 ![image](https://user-images.githubusercontent.com/71236306/201500843-01290f93-231a-4ce9-907f-791d45ee5ef6.png)
 
