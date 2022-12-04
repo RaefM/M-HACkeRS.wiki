@@ -13,5 +13,6 @@ Server IP: 54.226.221.81
 * [ShazamKit](https://www.shazam.com/shazamkit)
 
 ## Third-Party Python Libraries 
+# To install these libraries automatically, run the following command inside of your project directory: pip install -r requirements.txt
 * [Pytorch](https://pytorch.org/tutorials/beginner/introyt/introyt1_tutorial.html#)
 * [Numpy](https://numpy.org/doc/)
