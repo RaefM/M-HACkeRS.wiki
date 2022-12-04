@@ -16,7 +16,7 @@ Server IP: 54.226.221.81
 ## Third-Party Python Libraries 
 * To install these libraries automatically, run the following command inside of your project directory: pip install -r requirements.txt
 * If you do not have pip installed, please refer to the link under Third-Party Dependencies
-* [Audioread]
+* [Audioread] 
 * [Beautifulsoup]
 * [Librosa]
 * [Matplotlib]
@@ -25,4 +25,7 @@ Server IP: 54.226.221.81
 * [Psycopg2]
 * [Ratelimiter]
 * [Requests]
+* [Scikit]
+* [Sklearn]
+* [Soundfile]
 * [Pytorch](https://pytorch.org/tutorials/beginner/introyt/introyt1_tutorial.html#)
