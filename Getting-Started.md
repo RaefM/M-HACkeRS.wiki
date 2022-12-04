@@ -12,6 +12,6 @@ Server IP: 54.226.221.81
 ## Third-Party Dependencies
 * [ShazamKit](https://www.shazam.com/shazamkit)
 
-## Python Libraries 
+## Third-Party Python Libraries 
 * [Pytorch](https://pytorch.org/tutorials/beginner/introyt/introyt1_tutorial.html#)
 * [Numpy](https://numpy.org/doc/)
