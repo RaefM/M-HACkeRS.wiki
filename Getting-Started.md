@@ -14,8 +14,8 @@ Server IP: 54.226.221.81
 * [Pip](https://pypi.org/project/pip/)
 
 ## Third-Party Python Libraries 
-* To install these libraries automatically, run the following command inside of your project directory: pip install -r requirements.txt
-* If you do not have pip installed, please refer to the link under Third-Party Dependencies
+To install these libraries automatically, run the following command inside of your project directory: pip install -r requirements.txt.
+If you do not have pip installed, please refer to the link under Third-Party Dependencies### 
 * [Audioread](https://pypi.org/project/audioread/)
 * [Beautifulsoup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)
 * [Librosa](https://librosa.org/doc/latest/index.html)
