@@ -21,11 +21,10 @@ If you do not have pip installed, please refer to the link under Third-Party Dep
 * [Librosa](https://librosa.org/doc/latest/index.html)
 * [Matplotlib](https://matplotlib.org/stable/index.html)
 * [Numpy](https://numpy.org/doc/)
-* [Pandas]
-* [Psycopg2]
-* [Ratelimiter]
-* [Requests]
-* [Scikit]
-* [Sklearn]
-* [Soundfile]
+* [Pandas](https://pandas.pydata.org/docs/)
+* [Psycopg2](https://pypi.org/project/psycopg2/)
+* [Ratelimiter](https://pypi.org/project/ratelimiter/)
+* [Requests](https://pypi.org/project/requests/)
+* [Scikit](https://pypi.org/project/scikit-learn/)
+* [Soundfile](https://pysoundfile.readthedocs.io/en/latest/)
 * [Pytorch](https://pytorch.org/tutorials/beginner/introyt/introyt1_tutorial.html#)
