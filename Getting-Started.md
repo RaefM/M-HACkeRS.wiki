@@ -11,9 +11,18 @@ Server IP: 54.226.221.81
 
 ## Third-Party Dependencies
 * [ShazamKit](https://www.shazam.com/shazamkit)
+* [Pip](https://pypi.org/project/pip/)
 
 ## Third-Party Python Libraries 
 * To install these libraries automatically, run the following command inside of your project directory: pip install -r requirements.txt
 * If you do not have pip installed, please refer to the link under Third-Party Dependencies
-* [Pytorch](https://pytorch.org/tutorials/beginner/introyt/introyt1_tutorial.html#)
+* [Audioread]
+* [Beautifulsoup]
+* [Librosa]
+* [Matplotlib]
 * [Numpy](https://numpy.org/doc/)
+* [Pandas]
+* [Psycopg2]
+* [Ratelimiter]
+* [Requests]
+* [Pytorch](https://pytorch.org/tutorials/beginner/introyt/introyt1_tutorial.html#)
