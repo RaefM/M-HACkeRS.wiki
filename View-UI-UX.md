@@ -59,3 +59,5 @@
 * Also from the backend, retrieve the relevant movie data using the song name returned from the ML algorithm.
 * Send all the information back to the frontend, and the frontend will display the song name with the relevant movie info. 
 
+### Adaptation of our initial UI/UX design to the MVP:
+* Our initial usability test 
