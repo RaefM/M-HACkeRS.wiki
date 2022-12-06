@@ -53,7 +53,7 @@
 ![image](https://user-images.githubusercontent.com/71236306/201500859-f74b5db1-ae66-44e8-bdf0-ecf3a6f0a74a.png)
 
 ## Our final UI/UX flow for the MVP:
-![cutDownUIUX](https://user-images.githubusercontent.com/98666765/205984461-9e2842f7-cf00-482e-9d17-79db2d5bf04d.JPG)
+![finalFinalUIUX](https://user-images.githubusercontent.com/98666765/205986064-515b8c53-42a1-4751-a0a9-dc95b09aeeaa.JPG)
 
 
 ### MVP criteria:
