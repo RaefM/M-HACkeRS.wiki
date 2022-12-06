@@ -53,19 +53,21 @@
 ![image](https://user-images.githubusercontent.com/71236306/201500859-f74b5db1-ae66-44e8-bdf0-ecf3a6f0a74a.png)
 
 ## Our final UI/UX flow for the MVP:
+![cutDownUIUX](https://user-images.githubusercontent.com/98666765/205984461-9e2842f7-cf00-482e-9d17-79db2d5bf04d.JPG)
+
+
 ### MVP criteria:
-* The Frontend records the audio for 10 seconds and sent it to the ML algorithm
-* Run the ML algorithm on the backend which will return the song name if the audio clip is being recognized.
-* Also from the backend, retrieve the relevant movie data using the song name returned from the ML algorithm.
-* Send all the information back to the frontend, and the frontend will display the song name with the relevant movie info. 
+* The Frontend records the audio for 10 seconds and sends it to the ML algorithm
+* Run the ML algorithm on the backend which will return the song name if the song can be recognized from the audio
+* From the backend, send the relevant movie data using the song name returned from the ML algorithm.
+* Then, the frontend will display the song name with the relevant movie info. 
 
 ### Adaptation of our initial UI/UX design to the MVP:
-Since we did not obtain enough feedback for the MVP features from our initial series usability test, we decided to conduct another usability test to make sure our UI/UX design for the MVP functions work well enough. Below are some issues we found after performing a new usability test just on the MVP functionalities:
-* Since we have limited our ML training to just the Top 100 movies with their song(s), it turns out there is only a very limited number of songs in the list that appear in more than one movie. So the user didn’t realize that they could click on the single movie title to see view more information about the movie. When we prompt our users to find movie info, they either click the song, or can’t figure it out at all. Therefore, we find that it does not really make sense to return the song name with a list of just one movie.
+Since we did not obtain enough feedback for the MVP features from our initial series usability test, we decided to conduct another usability test to make sure our UI/UX design for the MVP functions work well enough. Below are some issues we found after performing a new usability test specifically on our MVP UI.
+* Since we have limited our ML training to just the Top 100 movies with their song(s), it turns out there is only a very limited number of songs in the list that appear in more than one movie. So the user didn’t realize that they could click on the single movie title to see view more information about the movie. When we prompt our users to find movie info, they either click the song, or can’t figure it out at all. Therefore, we find that it does not really make sense to show just the single recognized movie on one screen.
 * In the original UI testing conducted in class, it was also not clear that users could scroll down on the film page to see more information. So again, we feel like the features aren’t clear to the app users.
-* We also found out that some users associate movies with posters rather than names, so having to click on each movie to see the poster was a pain point for them.
-Therefore, we decide to combine the two separate views of returning song name and movie information, and our final UI/UX flow is demonstrated below:
+* We also found out that some users know movies by posters rather than names, so having to click on each movie to see the poster was a pain point for them.
+Therefore, we decide to combine the two separate views of returning song name and movie information. This combined display screen is shown below.
 
-//////////image of movie view//////////////
-
+![Screenshot_20221206_120421](https://user-images.githubusercontent.com/98666765/205985794-cc13825d-f18a-4ff7-86cf-d7bcb6b96a9c.png)
 
