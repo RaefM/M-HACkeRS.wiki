@@ -1,4 +1,4 @@
-### Our initial UIUX Flow:
+## Our initial UIUX Flow:
 ![image](https://user-images.githubusercontent.com/71236306/201500682-17a3f877-19f6-404c-b463-8628aeb23fbb.png)
 
 ### Initial Landing Pages:
@@ -52,8 +52,8 @@
 
 ![image](https://user-images.githubusercontent.com/71236306/201500859-f74b5db1-ae66-44e8-bdf0-ecf3a6f0a74a.png)
 
-### Our final UI/UX flow for the MVP:
-## MVP criteria:
+## Our final UI/UX flow for the MVP:
+### MVP criteria:
 * The Frontend records the audio for 10 seconds and sent it to the ML algorithm
 * Run the ML algorithm on the backend which will return the song name if the audio clip is being recognized.
 * Also from the backend, retrieve the relevant movie data using the song name returned from the ML algorithm.
