@@ -60,4 +60,7 @@
 * Send all the information back to the frontend, and the frontend will display the song name with the relevant movie info. 
 
 ### Adaptation of our initial UI/UX design to the MVP:
-* Our initial usability test 
+Since we did not obtain enough feedback for the MVP features from our initial series usability test, we decided to conduct another usability test to make sure our UI/UX design for the MVP functions work well enough. Below are some issues we found after performing a new usability test just on the MVP functionalities:
+* Since we have limited our ML training to just the Top 100 movies with their song(s), it turns out there is only a very limited number of songs in the list that appear in more than one movie. User didn’t realize that they could click on the movie title to see the movie poster. When we prompt our users to find movie info, they either click the song, or can’t figure it out at all. Therefore, we find that it does not really make sense to return the song name with a list of movie(s) since we don’t even have one.
+* In the original UI testing conducted in class, it was also not clear that users could scroll down on the film page to see more information. So again, we feel like the features aren’t clear to the app users.
+* We also found out that some users associate movies with posters rather than names, so having to click on each movie to see the poster was a pain point for them.
