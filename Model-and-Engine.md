@@ -59,7 +59,7 @@ Identisound uses Support Vector Machines (SVMs/SVCs) to classify pitch vectors a
 
 ![mlZoom](https://user-images.githubusercontent.com/77807014/206394449-4d7fe39f-63aa-42bf-9b62-65fbfd6aa843.png)
 
-To identify the ideal model, we choose to assess approximate RBF kernels, approximate polynomial kernels, and linear kernels. We choose to use approximate kernels in order to decrease computation time by preventing the need for kernel evaluation and allowing the use of one-vs-one multiclass decision shapes for our classifiers.
+To identify the ideal model, we choose to assess approximate RBF kernels, approximate polynomial kernels, and linear kernels. We choose to use approximate kernels in order to decrease computation time by preventing the need for kernel evaluation and allowing the use of one-vs-rest multiclass decision shapes for our classifiers.
 
 With this in mind, the main handler must attempt to train each of these models over a range of hyperparameters and write the ideal models to files. We link the driving code for [linear](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L394-L420), [polynomial](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L422-L452), and [rbf](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L454-L466) models here.
 
