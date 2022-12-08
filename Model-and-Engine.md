@@ -33,7 +33,7 @@ The `getsongs` endpoint performs a natural join on the three tables and then sel
 
 
 ## Full Machine Learning View:
-Here is an overarching view of the ML system. Clearly, it is a bit complicated to digest from this vantage, so we split it up into three subsections for easier discussion: Training Data Generation, Machine Learning Model Training, and finally, a discussion of the 1postAudio` endpoint.
+Here is an overarching view of the ML system. Clearly, it is a bit complicated to digest from this vantage, so we split it up into three subsections for easier discussion: Training Data Generation, Machine Learning Model Training, and finally, a discussion of the `postAudio` endpoint.
 
 ![fullml](https://user-images.githubusercontent.com/77807014/206392932-36492e77-deb5-496f-9e0a-6c39acf87910.png)
 
