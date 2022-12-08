@@ -38,6 +38,8 @@ Here is an overarching view of the ML system. Clearly, it is a bit complicated t
 ![fullml](https://user-images.githubusercontent.com/77807014/206392932-36492e77-deb5-496f-9e0a-6c39acf87910.png)
 
 ### Training Data Generation:
+Identisound uses a dataset of 12 chroma pitch vectors each associated with a 10 second range from every song as its training set. The method for its generation is outlined in the following diagram and explained below.
+
 ![trainZoom](https://user-images.githubusercontent.com/77807014/206393572-8cb9a320-a226-4945-9e03-cbf4a080afb0.png)
 
 In order to generate training data, we used the Spotify Developer API to extract pitch data on all songs in our database. At a glance, our training data consists of 10 second pitch vectors where every song in the database is fully covered by all associated pitch vectors in the training set.
@@ -53,7 +55,22 @@ These calls are orchestrated from the following [code](https://github.com/RaefM/
 Before this phase is complete, however, we must [normalize](https://github.com/RaefM/M-HACkeRS/blob/main/ML/normalizeTrainingData.py#L13-L69) the range each pitch vector to be associated with 10 second intervals. Spotify splits ranges by "segments of similar audio content" which generally is anywhere from 0.5-3 seconds and not what we want here. After normalizing the time ranges, we are done generating training data.
 
 ### Machine Learning Model Training:
+Identisound uses Support Vector Machines (SVMs/SVCs) to classify pitch vectors as some song label. The general process is outlined in the following diagram and walked through below.
+
 ![mlZoom](https://user-images.githubusercontent.com/77807014/206394449-4d7fe39f-63aa-42bf-9b62-65fbfd6aa843.png)
+
+To identify the ideal model, we choose to assess approximate RBF kernels, approximate polynomial kernels, and linear kernels. We choose to use approximate kernels in order to decrease computation time by preventing the need for kernel evaluation and allowing the use of one-vs-one multiclass decision shapes for our classifiers.
+
+With this in mind, the main handler must attempt to train each of these models over a range of hyperparameters and write the ideal models to files. We link the driving code for [linear](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L394-L420), [polynomial](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L422-L452), and [rbf](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L454-L466) models here.
+
+These driver blocks of code trigger 5-fold cross validation on the appropriate ranges of hyperparameters for each model and write the highest performing models to pickle files. 
+
+Generally speaking, the flow by which a given model is trained is outlined below (numbers corresponding to the diagram):
+1. Request 5 fold cross validation for a given model. This can either be linear, quadratic, cubic, or rbf.
+2. Project the model to the appropriate kernel approximation feature space. If rbf (a), this is done through the [Sklearn Nystroem](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L91-L97) object. If polynomial of any degree (b), this is done through the [Sklearn PolynomialCountSketch](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L85-L88)) object. If linear (c), there is [no projection needed](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L78-L82). 
+3. Partition the projected training data into 5 folds. Among these folds, designate a portion as the training set. The remainder will be our test set on which we will validate the model's performance.
+4. Create 
+
 
 ## A closer look at postAudio:
 
