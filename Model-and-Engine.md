@@ -4,5 +4,4 @@
 
 ## Engine Architecture:
 
-![frontend-backend](https://user-images.githubusercontent.com/77807014/206390456-70631498-f0c8-4303-8f85-5700e2d691ae.png)
-
+![frontend](https://user-images.githubusercontent.com/77807014/206390837-4239633d-8f93-44c2-abb4-83710bce9fa1.png)
