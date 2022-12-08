@@ -7,13 +7,13 @@ Request Parameters (Multipart Form):
 
 | Key | Value |
 | ----|------ |
-| audio | audio file to identify |
+| audio | 16-bit mono pcm audio file to identify |
 
 Returns (JSON): Response title of input audio clip
 
 | Key | Type | Value |
 | ----|------|------ |
-| songName| String | The title of the song identified by the ML model. |
+| songName | String | The title of the song identified by the ML model. |
 
 
 Response Codes:
