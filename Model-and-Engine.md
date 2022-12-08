@@ -32,11 +32,25 @@ The backend consists of a PostgreSQL database and a Python-Django server instanc
 The `getsongs` endpoint performs a natural join on the three tables and then selects records associated with the requested song name. The code is linked [here](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L117-L150). The `getmovies` endpoint is not used within the app, however, the code is included for reference and utility [here](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L104-L114). The `postAudio` endpoint is a bit more complex and involves concepts linked to the ML system. Thus, the discussion of its mechanics is left to the ML section.
 
 
-## Full Machine Learning View (also somewhat hard to read):
+## Full Machine Learning View:
+Here is an overarching view of the ML system. Clearly, it is a bit complicated to digest from this vantage, so we split it up into three subsections for easier discussion: Training Data Generation, Machine Learning Model Training, and finally, a discussion of the postAudio endpoint.
+
 ![fullml](https://user-images.githubusercontent.com/77807014/206392932-36492e77-deb5-496f-9e0a-6c39acf87910.png)
 
 ### Training Data Generation:
 ![trainZoom](https://user-images.githubusercontent.com/77807014/206393572-8cb9a320-a226-4945-9e03-cbf4a080afb0.png)
+
+In order to generate training data, we used the Spotify Developer API to extract pitch data on all songs in our database. At a glance, our training data consists of 10 second pitch vectors where every song in the database is fully covered by all associated pitch vectors in the training set.
+
+More specifically, we begin generating the dataset by requesting an [OAuth token from Spotify](https://github.com/RaefM/M-HACkeRS/blob/main/ML/makeTrainingData.py#L9-L38) through a POST request to the token endpoint. This will be passed along with all our future requests to the Spotify API for authentication.
+
+Next, for every song in the database, we take the following actions
+* Request a [search](https://github.com/RaefM/M-HACkeRS/blob/main/ML/makeTrainingData.py#L40-L67) on the song name in Spotify to get its trackId through the search endpoint.
+* Request [audio analysis](https://github.com/RaefM/M-HACkeRS/blob/main/ML/makeTrainingData.py#L69-L98) (which is a super set of the pitch analysis we are after) from the audioAnalysis endpoint.
+
+These calls are orchestrated from the following [code](https://github.com/RaefM/M-HACkeRS/blob/main/ML/makeTrainingData.py#L101-L125) and then written to a file for unnormalized training data.
+
+Before this phase is complete, however, we must [normalize](https://github.com/RaefM/M-HACkeRS/blob/main/ML/normalizeTrainingData.py#L13-L69) the range each pitch vector to be associated with 10 second intervals. Spotify splits ranges by "segments of similar audio content" which generally is anywhere from 0.5-3 seconds and not what we want here. After normalizing the time ranges, we are done generating training data.
 
 ### Machine Learning Model Training:
 ![mlZoom](https://user-images.githubusercontent.com/77807014/206394449-4d7fe39f-63aa-42bf-9b62-65fbfd6aa843.png)
