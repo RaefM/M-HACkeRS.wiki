@@ -65,6 +65,10 @@ Response Codes:
 ### ShazamKit
 
 Pass 16-bit mono audio pcm byte array to ShazamKit exactly as documented on ShazamKit documentation for [Basic Audio recognition using Session](https://developer.apple.com/shazamkit/android/)
+Returns MatchResult object
+
+Used to identify songs in skeletal product version
+
 
 ## Interactions with 3rd party APIs (Spotify)
 
@@ -72,11 +76,15 @@ Pass 16-bit mono audio pcm byte array to ShazamKit exactly as documented on Shaz
 Post to `https://accounts.spotify.com/api/token` with clientID and clientSecret generated on Spotify Developer Dashboard. 
 Returns OAuth token
 
+Used to authenticate for other API calls
+
 See [documentation](https://developer.spotify.com/documentation/general/guides/authorization/code-flow/)
 
 ### `GET search`
 GET to `https://api.spotify.com/v1/search` with parameters `q=<songName>` and `type=track`
 Returns all search results for tracks matching the provided `songName`
+
+Used to get all trackIDs for all songs in database when generating training data
 
 See [documentation](https://developer.spotify.com/documentation/web-api/reference/#/operations/search)
 
@@ -84,5 +92,7 @@ See [documentation](https://developer.spotify.com/documentation/web-api/referenc
 GET to `https://api.spotify.com/v1/audio-analysis/<trackID>`
 Returns comprehensive audio analysis on the trackID provided, including pitch analysis.
 Returns audio analysis data.
+
+Used to get all pitch data when generating training data.
 
 See [documentation](https://developer.spotify.com/documentation/web-api/reference/#/operations/get-audio-analysis)
