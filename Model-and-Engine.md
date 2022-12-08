@@ -25,5 +25,5 @@ The engine architecture of Identisound can be divided into three concrete sectio
 ![mlZoom](https://user-images.githubusercontent.com/77807014/206394449-4d7fe39f-63aa-42bf-9b62-65fbfd6aa843.png)
 
 ## A closer look at postAudio:
-![postAudio](https://user-images.githubusercontent.com/77807014/206395086-fd0b2113-6c67-45ad-bcd0-7c1fbadcd485.png)
 
+![postAudio](https://user-images.githubusercontent.com/77807014/206396367-59c453fa-81a5-489a-b813-1f6f127acf0f.png)
