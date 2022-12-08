@@ -2,53 +2,48 @@
 ![image](https://user-images.githubusercontent.com/71236306/201500682-17a3f877-19f6-404c-b463-8628aeb23fbb.png)
 
 ### Initial Landing Pages:
-* Identisound welcome page appears briefly, before auto transitioning (or user swiping) to the app’s homepage
-* On app’s homepage, user is prompted to record song
-* User can navigate to searched song history page from homepage
-* History and recording features had 100% usability test success at meeting expected number of clicks per task.
+Identisound welcome page appears briefly, before auto transitioning (or user swiping) to the app’s homepage. On app’s homepage, user is prompted to record song. From here, the user can navigate to searched song history page from homepage. 
+
+We found during usability testing that history and recording features had 100% usability test success at meeting expected number of clicks per task. This gives us confidence in this current design.
 
 ![image](https://user-images.githubusercontent.com/71236306/201500718-2a96907c-0eed-4f4c-867c-f68706cf15c2.png)
 
 
 ### Record Song Audio:
-* User is prompted to record song on app’s homepage
-* App attempts to record and identify song audio when user presses record button 
-* If audio can not be identified as a song, app displays song not found page and prompts user to “Try Again”
-* A loading bar is included to indicate progress of recording completion (we found during user tests that 2/7 users had difficulty knowing when to stop recording)
+As discussed above, the user is prompted to record song on app’s homepage. The app then attempts to record and identify song audio when user presses record button, thus generating exactly 10 seconds of audio. If audio can not be identified as a song, app displays song not found page and prompts user to “Try Again”, restarting the recording flow. During recording, Aa loading bar is included to indicate progress of recording completion (we found during user tests that 2/7 users had difficulty knowing when to stop recording and thus found this to be a potentiall useful feature)
 
 ![image](https://user-images.githubusercontent.com/71236306/201500757-d9cbf50e-7d20-4391-a5e8-829415b9dff4.png)
 
 
 ### Song Identified:
-* User input audio recording is identified as a song
-* Song found page appears, displaying movie titles and years containing the identified song in their soundtrack
-* Multiple icons included at the top of the page, including links to home, history, and share song/movie info pages
+This flow begins after user input audio recording is identified as a song. First, the "Song found" page appears, displaying movie titles and years containing the identified song in their soundtrack. This view containts ultiple icons included at the top of the page, including links to home, history, and share song/movie info pages.
 
 ![image](https://user-images.githubusercontent.com/71236306/201500805-0a8eb80c-b2cf-44e3-b734-abbf8c2eee5c.png)
 
 
 ### Song Sharing and Open in Another App:
-* After the song is identified, user can share song information
-* User has ability to choose which app to share song info with
-* Users had issues finding the button for "open in another app" when it was designed with the plus icon, resulting in 264% error from expected clicks to completion when conducting task “Open song in Spotify”. Thus, we changed the “open in another app” icon to a music icon. This change should be more intuitive when attempting to open the song in spotify or another music app.
-* Users often shared movie information instead of song information without realizing it. As a result, the task “Share ‘Eye of the Tiger’ with a contact” only had a 14% completion rate. When clicking on the share button, instead of saying just “Share Via”, we distinguish the item being shared by saying either “Share Movie Via” or “Share Song Via”. 
+After the song is identified, user can share song information through various apps. 
+
+However, users had issues finding the button for "open in another app" when it was designed with the plus icon, resulting in 264% error from expected clicks to completion when conducting task “Open song in Spotify”. Thus, we changed the “open in another app” icon to a music icon. This change should be more intuitive when attempting to open the song in spotify or another music app.
+
+Additionally, users often shared movie information instead of song information without realizing it. As a result, the task “Share ‘Eye of the Tiger’ with a contact” only had a 14% completion rate. Thus, when clicking on the share button, instead of saying just “Share Via”, we distinguish the item being shared by saying either “Share Movie Via” or “Share Song Via”. 
 
 ![image](https://user-images.githubusercontent.com/71236306/201500832-421bef18-0cfc-4410-82d7-026bb88bddae.png)
 
+Even with these updates, however, we found this interface to be somewhat clunky. Thus, we went through another redesign during our MVP phase. This is discussed in the final heading below "Our final UI/UX flow for the MVP".
+
 
 ### Movie Information:
-* After identifying movies containing recorded song, user selects movie to view additional information
-* Scrollable movie information page displays title, cover photo, director info, general movie info as well as soundtrack information (where layout of additional movie information was easy navigate in user tests as evidenced by 100% success in meeting expected performance at related tasks).
-* Multiple icons included at the top of the page, including links to home, history, and share song/movie info pages
-* During user tests, 2/7 users had difficulty realizing you could scroll on the movie information page, causing them to attempt to complete tasks by reading the poster alone. Thus, we added an icon at the bottom of the screen that should indicate that you are able to scroll on the page.  
+After identifying movies containing recorded song, user selects movie to view additional information. This page is contains scrollable movie information and displays title, cover photo, director info, general movie info as well as soundtrack information (where layout of additional movie information was easy navigate in user tests as evidenced by 100% success in meeting expected performance at related tasks).
+We include multiple icons at the top of the page, including links to home, history, and share song/movie info pages.
+
+It is of note that during user tests, 2/7 users had difficulty realizing you could scroll on the movie information page, causing them to attempt to complete tasks by reading the poster alone. Thus, we added an icon at the bottom of the screen that should indicate that you are able to scroll on the page. This further influenced our decision to redesign in the MVP phase (see "Our final UI/UX flow for the MVP")
 
 
 ![image](https://user-images.githubusercontent.com/71236306/201500843-01290f93-231a-4ce9-907f-791d45ee5ef6.png)
 
 ### Movie Sharing:
-* After the movie is identified, user can share movie information
-* User has ability to choose which app to share movie info with
-* As mentioned in "Song Sharing and Open in Another App", we distinguish between movie and song sharing through text cues due to users being confused during testing over what was being shared.
+After the movie is identified, user can share movie information. The user has the ability to choose which app to share movie info with. As mentioned in "Song Sharing and Open in Another App", we distinguish between movie and song sharing through text cues due to users being confused during testing over what was being shared.
 
 ![image](https://user-images.githubusercontent.com/71236306/201500859-f74b5db1-ae66-44e8-bdf0-ecf3a6f0a74a.png)
 
