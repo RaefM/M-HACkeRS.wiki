@@ -68,19 +68,19 @@ Pass 16-bit mono audio pcm byte array to ShazamKit exactly as documented on Shaz
 
 ## Interactions with 3rd party APIs (Spotify)
 
-###`POST token`
+### `POST token`
 Post to `https://accounts.spotify.com/api/token` with clientID and clientSecret generated on Spotify Developer Dashboard. 
 Returns OAuth token
 
 See [documentation](https://developer.spotify.com/documentation/general/guides/authorization/code-flow/)
 
-###`GET search`
+### `GET search`
 GET to `https://api.spotify.com/v1/search` with parameters `q=<songName>` and `type=track`
 Returns all search results for tracks matching the provided `songName`
 
 See [documentation](https://developer.spotify.com/documentation/web-api/reference/#/operations/search)
 
-###`GET audioAnalysis`
+### `GET audioAnalysis`
 GET to `https://api.spotify.com/v1/audio-analysis/<trackID>`
 Returns comprehensive audio analysis on the trackID provided, including pitch analysis.
 Returns audio analysis data.
