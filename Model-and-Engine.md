@@ -14,9 +14,9 @@ The engine architecture of Identisound can be divided into three concrete sectio
 
 The frontend must be able to record audio and send the recorded data to either:
 * ShazamKit (in the case of the Skeletal version)
-* Backend postAudio endpoint (in the case of the MVP version)
+* Backend `postAudio` endpoint (in the case of the MVP version)
 
-Currently, the ShazamKit version has higher accuracy. However, when proceeding below, it is assumed that the used version is the postAudio endpoint.
+Currently, the ShazamKit version has higher accuracy. However, when proceeding below, it is assumed that the used version is the `postAudio` endpoint.
 
 In order to record audio, the frontend uses AudioRecord to generate a byte array of 16-bit mono PCM audio. See here for the [AudioRecord code](https://github.com/RaefM/M-HACkeRS/blob/main/Frontend/app/src/main/java/edu/umich/chencxy/identisound/AudioPlayer.kt#L96-L140)
 
@@ -33,7 +33,7 @@ The `getsongs` endpoint performs a natural join on the three tables and then sel
 
 
 ## Full Machine Learning View:
-Here is an overarching view of the ML system. Clearly, it is a bit complicated to digest from this vantage, so we split it up into three subsections for easier discussion: Training Data Generation, Machine Learning Model Training, and finally, a discussion of the postAudio endpoint.
+Here is an overarching view of the ML system. Clearly, it is a bit complicated to digest from this vantage, so we split it up into three subsections for easier discussion: Training Data Generation, Machine Learning Model Training, and finally, a discussion of the 1postAudio` endpoint.
 
 ![fullml](https://user-images.githubusercontent.com/77807014/206392932-36492e77-deb5-496f-9e0a-6c39acf87910.png)
 
@@ -72,13 +72,15 @@ Generally speaking, the flow by which a given model is trained is outlined below
 4. For every fold, pass the training set and training labels `(X_train, y_train)` to the model requested
 5. After passing the data, fit the model to the training data. 
 6. Forward the testing data to the model and have it compute predictions for it `(y_pred)`
-7. And then calculate the performance of the fitted model. 
+7. Calculate the performance of the fitted model by comparing `y_pred` to `y_test`. 
 8. Return the average performance across all folds as the final performance. Code for 3-8 is linked [here](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L138-L152)
 
 Steps 3-8 are repeated for every valid hyperparameters value associated with a model. The method by which these hyperparameters values are swept through is outlined [here](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L203-L218).
 
 The driver code itself will retrain a model with the ideal parameters identified and write it to a pickle file as outlined in (9).
 
-## A closer look at postAudio:
+## A closer look at `postAudio`:
+
+Finally, we have the background to discuss `postAudio`! The diagram below outlines the general flow of the endpoint. We must [convert the pcm file to a pitch vector of 12 chromas](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L50-L71), [normalize it with respect to the mean and standard deviation of the training data](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L73-L86), and then [project it to the Nystroem RBF feature space](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L88-L96). Then, we can [predict its label](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L99-L101)! This can then be returned to the requester.
 
 ![postAudio](https://user-images.githubusercontent.com/77807014/206396367-59c453fa-81a5-489a-b813-1f6f127acf0f.png)
