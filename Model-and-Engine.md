@@ -67,10 +67,17 @@ These driver blocks of code trigger 5-fold cross validation on the appropriate r
 
 Generally speaking, the flow by which a given model is trained is outlined below (numbers corresponding to the diagram):
 1. Request 5 fold cross validation for a given model. This can either be linear, quadratic, cubic, or rbf.
-2. Project the model to the appropriate kernel approximation feature space. If rbf (a), this is done through the [Sklearn Nystroem](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L91-L97) object. If polynomial of any degree (b), this is done through the [Sklearn PolynomialCountSketch](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L85-L88)) object. If linear (c), there is [no projection needed](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L78-L82). 
+2. Project the model to the appropriate kernel approximation feature space. If rbf (a), this is done through the [Sklearn Nystroem](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L91-L97) object. If polynomial of any degree (b), this is done through the [Sklearn PolynomialCountSketch](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L85-L88) object. If linear (c), there is [no projection needed](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L78-L82). 
 3. Partition the projected training data into 5 folds. Among these folds, designate a portion as the training set. The remainder will be our test set on which we will validate the model's performance.
-4. Create 
+4. For every fold, pass the training set and training labels `(X_train, y_train)` to the model requested
+5. After passing the data, fit the model to the training data. 
+6. Forward the testing data to the model and have it compute predictions for it `(y_pred)`
+7. And then calculate the performance of the fitted model. 
+8. Return the average performance across all folds as the final performance. Code for 3-8 is linked [here](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L138-L152)
 
+Steps 3-8 are repeated for every valid hyperparameters value associated with a model. The method by which these hyperparameters values are swept through is outlined [here](https://github.com/RaefM/M-HACkeRS/blob/main/ML/train.py#L203-L218).
+
+The driver code itself will retrain a model with the ideal parameters identified and write it to a pickle file as outlined in (9).
 
 ## A closer look at postAudio:
 
