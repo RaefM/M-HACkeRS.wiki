@@ -1,56 +1,55 @@
 ## Identify Song Clip - Query Custom ML Model
-Flask API endpoint to call our machine learning model. Requires the URI of a sound clip posted to a databse. Returns the song label.
+Flask API endpoint to save audio clip and call our machine learning model. Requires the audio file of a sound clip. Returns the identified song title.
 
-Endpoint: `GET /identifysong?uri=<URI>/`
+Endpoint: `POST /postAudio/`
 
-Request Parameters:
+Request Parameters (Multipart Form):
 
 | Key | Value |
 | ----|------ |
-| URI | The URI of the sound byte on an external database |
+| audio | audio file to identify |
 
-Returns (JSON): Artists and Title of input audio clip
+Returns (JSON): Response title of input audio clip
 
 | Key | Type | Value |
 | ----|------|------ |
-| URI | String | The URI of the sound byte on an external database |
-| Song_Name | String | The name of the song sent to the ML model. |
+| songName| String | The title of the song identified by the ML model. |
+
 
 Response Codes:
 
 | Response Code | Interpretation |
 | ------------- | -------------- |
-| `200 OK` | Successfully identified the song; name and requested uri supplied in return JSON. |
-| `400 Bad Request` | Invalid request format. |
-| `404 Not Found` | Could not identify the song or locate the URI in AWS. |
+| `200 OK` | Successfully identified the song; name supplied in return JSON. |
+| `404 Bad Request` | Invalid request format. |
 
-## Get Song Information
-Calls AWS backend search engine to retrieve relevant movie/song information
-Returns relevant information about movies containing a given song.
 
-Endpoint: `GET /songinfo?song_name=<Song_Name>/`
+## Get Song's Movie Information
+Flask API endpoint to retrieve relevant movie/song information.
+Returns information for movies that contain a given song.
+
+Endpoint: `POST /getsongs/`
 
 Request Parameters:
 
 | Key | Value |
 | ----| ----- |
-| Song_Name | The name of the song on which movie data is desired. |
+| songName | The name of the song on which movie data is desired. |
 
 Returns (JSON): 
 
 | Key | Type | Value |
 | ----|------|------ |
-| Song_Name | String | The name of the song on which movie data is desired. |
-| MovieData | String Objects | An array of movies in which the song has been used and each movie's data. |
+| movies | Array of String Arrays | An array of movie information that contain the song passed in the request body. |
 
-Here's a breakdown of the objects contained in MovieData:
+Here's a breakdown of the arrays contained in movies:
 
-| Key | Type | Value |
+| Index | Type | Value |
 | ----|------|------ |
-| Movie_Name | String | The name of the movie. |
-| Director | String | The director of the movie |
-| Year | Integer | The year the movie was released. |
-| Timestamp | String | The time the song is played in the movie (HH:MM) |
+| 0 | String | The name of the movie. |
+| 1 | String | The year the movie was released.|
+| 2 | String | The director of the movie. |
+| 3 | String | Link to movie poster. |
 
 Response Codes:
 
@@ -60,32 +59,8 @@ Response Codes:
 | `400 Bad Request` | Invalid request format. |
 | `404 Not Found` | Unrecognized song. |
 
+
 ## Interactions with 3rd party SDKs, APIs, and Apps
-
-### POST song clip to AWS for ML model consumption
-After recording the song clip, the frontend will POST the song to an AWS S3 bucket which the ML model can query for the clip.
-Include AWS access key, file, and key (which AWS uses to name the resource) in POST parameters.
-
-
-Endpoint: `POST /postaudio/`
-
-Request Parameters:
-Song (JSON): The URI of the song to be uploaded.
-
-| Key | Type | Value |
-| ----|------|------ |
-| URI | String | The URI of the sound byte on an external database |
-Response Codes:
-
-| Response Code | Interpretation |
-| ------------- | -------------- |
-| `200 OK` | Successfully uploaded the song |
-| `400 Bad Request` | Invalid request format. |
-| `503 Server Unavailable` | Server is overloaded |
-
-
-### Query ShazamKit SDK to identify songs
-After recording the song clip, the frontend will access the ShazamKit SDK using a "Matcher" class to identify the song clip.
 
 ### Open Song in 3rd Party Apps
 Ability to open up song/movie [info] in other applications (e.g. spotify, youtube, google). Query apps with the ability to play songs via Intents.
