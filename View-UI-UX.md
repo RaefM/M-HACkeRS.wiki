@@ -10,13 +10,13 @@ We found during usability testing that history and recording features had 100% u
 
 
 ### Record Song Audio:
-As discussed above, the user is prompted to record song on app’s homepage. The app then attempts to record and identify song audio when user presses record button, thus generating exactly 10 seconds of audio. If audio can not be identified as a song, app displays song not found page and prompts user to “Try Again”, restarting the recording flow. During recording, Aa loading bar is included to indicate progress of recording completion (we found during user tests that 2/7 users had difficulty knowing when to stop recording and thus found this to be a potentiall useful feature)
+As discussed above, the user is prompted to record song on app’s homepage. The app then attempts to record and identify song audio when user presses record button, thus generating exactly 10 seconds of audio. If audio can not be identified as a song, app displays song not found page and prompts user to “Try Again”, restarting the recording flow. During recording, A loading bar is included to indicate progress of recording completion (we found during user tests that 2/7 users had difficulty knowing when to stop recording and thus found this to be a potentially useful feature)
 
 ![image](https://user-images.githubusercontent.com/71236306/201500757-d9cbf50e-7d20-4391-a5e8-829415b9dff4.png)
 
 
 ### Song Identified:
-This flow begins after user input audio recording is identified as a song. First, the "Song found" page appears, displaying movie titles and years containing the identified song in their soundtrack. This view containts ultiple icons included at the top of the page, including links to home, history, and share song/movie info pages.
+This flow begins after user input audio recording is identified as a song. First, the "Song found" page appears, displaying movie titles and years containing the identified song in their soundtrack. This view containts multiple icons included at the top of the page, including links to home, history, and share song/movie info pages.
 
 ![image](https://user-images.githubusercontent.com/71236306/201500805-0a8eb80c-b2cf-44e3-b734-abbf8c2eee5c.png)
 
@@ -30,14 +30,16 @@ Additionally, users often shared movie information instead of song information w
 
 ![image](https://user-images.githubusercontent.com/71236306/201500832-421bef18-0cfc-4410-82d7-026bb88bddae.png)
 
-Even with these updates, however, we found this interface to be somewhat clunky. Thus, we went through another redesign during our MVP phase. This is discussed in the final heading below "Our final UI/UX flow for the MVP".
+Even with these updates, however, we found this interface to be somewhat misleading due to its logical separation of songs and movies. Thus, we went through another redesign during our MVP phase. This is discussed in the final heading below "Our final UI/UX flow for the MVP".
 
 
 ### Movie Information:
-After identifying movies containing recorded song, user selects movie to view additional information. This page is contains scrollable movie information and displays title, cover photo, director info, general movie info as well as soundtrack information (where layout of additional movie information was easy navigate in user tests as evidenced by 100% success in meeting expected performance at related tasks).
+After identifying movies containing recorded song, the user can select a movie to view additional information. This page is contains scrollable movie information and displays title, cover photo, director info, general movie info as well as soundtrack information (where layout of additional movie information was easy navigate in user tests as evidenced by 100% success in meeting expected performance at related tasks).
 We include multiple icons at the top of the page, including links to home, history, and share song/movie info pages.
 
-It is of note that during user tests, 2/7 users had difficulty realizing you could scroll on the movie information page, causing them to attempt to complete tasks by reading the poster alone. Thus, we added an icon at the bottom of the screen that should indicate that you are able to scroll on the page. This further influenced our decision to redesign in the MVP phase (see "Our final UI/UX flow for the MVP")
+It is of note that during user tests, 2/7 users had difficulty realizing you could scroll on the movie information page, causing them to attempt to complete tasks by reading the poster alone. Thus, we added an icon at the bottom of the screen that should indicate that you are able to scroll on the page. 
+
+However, these discrepancies further influenced our decision to redesign the manner in which movie information is presented in the MVP phase (see "Our final UI/UX flow for the MVP")
 
 
 ![image](https://user-images.githubusercontent.com/71236306/201500843-01290f93-231a-4ce9-907f-791d45ee5ef6.png)
@@ -48,6 +50,8 @@ After the movie is identified, user can share movie information. The user has th
 ![image](https://user-images.githubusercontent.com/71236306/201500859-f74b5db1-ae66-44e8-bdf0-ecf3a6f0a74a.png)
 
 ## Our final UI/UX flow for the MVP:
+Due to reasons cited above throughout our UI design, we redesigned the way that movie information is presented during our MVP phase.
+
 ![finalFinalUIUX](https://user-images.githubusercontent.com/98666765/205986064-515b8c53-42a1-4751-a0a9-dc95b09aeeaa.JPG)
 
 
