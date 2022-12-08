@@ -4,7 +4,7 @@
 
 # Engine Architecture:
 ## Preface:
-The engine architecture of Identisound can be divided into three concrete sections: Frontend, Backend server and database, and Machine Learning methods. We present a full view of the entire engine architecture below before zooming into each section to more clearly see the interactions between components. Some of the provided overarching views are hard to read- however, each portion is discussed in detail and zoomed into below.
+The engine architecture of Identisound can be divided into three concrete sections: Frontend, Backend server and database, and Machine Learning methods. We present a full view of the entire engine architecture below before zooming into each section to more clearly see the interactions between components. 
 
 ## Full view:
 ![full](https://user-images.githubusercontent.com/77807014/206416932-54e04181-62eb-4570-ba4e-ea4da83522ad.png)
