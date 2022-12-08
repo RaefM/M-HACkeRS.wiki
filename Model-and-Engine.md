@@ -83,4 +83,6 @@ The driver code itself will retrain a model with the ideal parameters identified
 
 Finally, we have the background to discuss `postAudio`! The diagram below outlines the general flow of the endpoint. We must [convert the pcm file to a pitch vector of 12 chromas](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L50-L71), [normalize it with respect to the mean and standard deviation of the training data](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L73-L86), and then [project it to the Nystroem RBF feature space](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L88-L96). Then, we can [predict its label](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L99-L101)! This can then be returned to the requester.
 
+Note that we must project to RBF feature space as that was our best final model and the one the app is based on.
+
 ![postAudio](https://user-images.githubusercontent.com/77807014/206396367-59c453fa-81a5-489a-b813-1f6f127acf0f.png)
