@@ -3,10 +3,10 @@
 ![sm2](https://user-images.githubusercontent.com/77807014/193508784-7177cbf6-889a-4d83-8775-d0e3f7f4f162.png)
 
 # Engine Architecture:
-## Preface
+## Preface:
 The engine architecture of Identisound can be divided into three concrete sections: Frontend, Backend server and database, and Machine Learning methods. We present a full view of the entire engine architecture below before zooming into each section to more clearly see the interactions between components. Some of the provided overarching views are hard to read- however, each portion is discussed in detail and zoomed into below.
 
-### Full view:
+## Full view:
 ![full](https://user-images.githubusercontent.com/77807014/206416932-54e04181-62eb-4570-ba4e-ea4da83522ad.png)
 
 ## Frontend:
@@ -79,7 +79,7 @@ Steps 3-8 are repeated for every valid hyperparameters value associated with a m
 
 The driver code itself will retrain a model with the ideal parameters identified and write it to a pickle file as outlined in (9).
 
-## A closer look at `postAudio`:
+### A closer look at `postAudio`:
 
 Finally, we have the background to discuss `postAudio`! The diagram below outlines the general flow of the endpoint. We must [convert the pcm file to a pitch vector of 12 chromas](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L50-L71), [normalize it with respect to the mean and standard deviation of the training data](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L73-L86), and then [project it to the Nystroem RBF feature space](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L88-L96). Then, we can [predict its label](https://github.com/RaefM/M-HACkeRS/blob/main/identisoundd/app/views.py#L99-L101)! This can then be returned to the requester.
 
