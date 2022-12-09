@@ -12,6 +12,8 @@ We found during usability testing that history and recording features had 100% u
 ### Record Song Audio:
 As discussed above, the user is prompted to record song on app’s homepage. The app then attempts to record and identify song audio when user presses record button, thus generating exactly 10 seconds of audio. If audio can not be identified as a song, app displays song not found page and prompts user to “Try Again”, restarting the recording flow. During recording, A loading bar is included to indicate progress of recording completion (we found during user tests that 2/7 users had difficulty knowing when to stop recording and thus found this to be a potentially useful feature)
 
+[Implementation](https://github.com/RaefM/M-HACkeRS/blob/main/Frontend/app/src/main/java/edu/umich/chencxy/identisound/MainView.kt#L72-L101)
+
 ![image](https://user-images.githubusercontent.com/71236306/201500757-d9cbf50e-7d20-4391-a5e8-829415b9dff4.png)
 
 
@@ -67,6 +69,9 @@ Since we did not obtain enough feedback for the MVP features from our initial se
 * In the original UI testing conducted in class, it was also not clear that users could scroll down on the film page to see more information. So again, we feel like the features aren’t clear to the app users.
 * We also found out that some users know movies by posters rather than names, so having to click on each movie to see the poster was a pain point for them.
 Therefore, we decide to combine the two separate views of returning song name and movie information. This combined display screen is shown below.
+
+[Implementation of Song/Movie View](https://github.com/RaefM/M-HACkeRS/blob/main/Frontend/app/src/main/java/edu/umich/chencxy/identisound/MovieView.kt#L37-L87)
+[Implementation of each row](https://github.com/RaefM/M-HACkeRS/blob/main/Frontend/app/src/main/java/edu/umich/chencxy/identisound/MovieListRow.kt#L19-L64)
 
 ![Screenshot_20221206_120421](https://user-images.githubusercontent.com/98666765/205985794-cc13825d-f18a-4ff7-86cf-d7bcb6b96a9c.png)
 
