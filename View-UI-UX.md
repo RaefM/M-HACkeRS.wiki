@@ -71,6 +71,7 @@ Since we did not obtain enough feedback for the MVP features from our initial se
 Therefore, we decide to combine the two separate views of returning song name and movie information. This combined display screen is shown below.
 
 [Implementation of Song/Movie View](https://github.com/RaefM/M-HACkeRS/blob/main/Frontend/app/src/main/java/edu/umich/chencxy/identisound/MovieView.kt#L37-L87)
+
 [Implementation of each row](https://github.com/RaefM/M-HACkeRS/blob/main/Frontend/app/src/main/java/edu/umich/chencxy/identisound/MovieListRow.kt#L19-L64)
 
 ![Screenshot_20221206_120421](https://user-images.githubusercontent.com/98666765/205985794-cc13825d-f18a-4ff7-86cf-d7bcb6b96a9c.png)
